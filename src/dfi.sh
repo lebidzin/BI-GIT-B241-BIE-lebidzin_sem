@@ -1,9 +1,4 @@
-ls -la $1
+ls -la "$1" || exit
 
-if [ $? -ne 0 ]
-then
-  exit
-fi
-
-filetype=`file -b $1`
+filetype=$(file -b "$1")
 printf "Type:\t%s\n" "$filetype"
