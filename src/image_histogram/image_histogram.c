@@ -4,6 +4,8 @@
 
 #include "stb_image.h"
 
+#define HIST_HEIGHT 10
+
 void count_hist(const unsigned char *img, int width, int height, int *hist) {
     for (int i = 0; i < width * height; i++) {
         hist[img[i]]++;
@@ -30,7 +32,7 @@ void normalise_bins(float *bins) {
     }
 
     for (int i = 0; i < 64; i++) {
-        bins[i] = bins[i] / max;
+        bins[i] = bins[i] / max * HIST_HEIGHT;
     }
 }
 
