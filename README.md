@@ -6,6 +6,8 @@ Depending on a detected file type (the script uses file extensions only in some 
 
 Note, that the amount of information may depend on other installed software. The script may recommend software for installation to get more information.
 
+External tools used: exiftool, ffprobe
+
 # Installation
 
 ## Prerequisites:
@@ -26,4 +28,5 @@ Just pass a file to `dfi`. Example:
 ```sh
 dfi image.png
 dfi document.pdf
+dfi movie.mp4
 ```
