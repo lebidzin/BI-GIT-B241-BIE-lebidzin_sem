@@ -15,9 +15,10 @@ void count_hist(const unsigned char *img, int width, int height, int *hist) {
 float *count_bins(const int *hist) {
     float *bins = calloc(HIST_WIDTH, sizeof(float));
 
-    for (int i = 0; i < 256; i += 4) {
-        for (int j = i; j < i + 4; j++) {
-            bins[i / 4] += (float) hist[j];
+    int acc_per_bin = 256 / HIST_WIDTH;
+    for (int i = 0; i < 256; i += acc_per_bin) {
+        for (int j = i; j < i + acc_per_bin; j++) {
+            bins[i / acc_per_bin] += (float) hist[j];
         }
     }
 
