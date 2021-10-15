@@ -4,6 +4,8 @@
 
 #include "stb_image.h"
 
+#define HIST_WIDTH 64
+
 void count_hist(const unsigned char *img, int width, int height, int *hist) {
     for (int i = 0; i < width * height; i++) {
         hist[img[i]]++;
@@ -11,7 +13,7 @@ void count_hist(const unsigned char *img, int width, int height, int *hist) {
 }
 
 float *count_bins(const int *hist) {
-    float *bins = calloc(64, sizeof(float));
+    float *bins = calloc(HIST_WIDTH, sizeof(float));
 
     for (int i = 0; i < 256; i += 4) {
         for (int j = i; j < i + 4; j++) {
@@ -24,18 +26,18 @@ float *count_bins(const int *hist) {
 
 void normalise_bins(float *bins) {
     float max = 0;
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < HIST_WIDTH; i++) {
         if (bins[i] > max)
             max = bins[i];
     }
 
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < HIST_WIDTH; i++) {
         bins[i] = bins[i] / max;
     }
 }
 
 void print_hist(const float *bins) {
-    for (int i = 0; i < 64; i++)
+    for (int i = 0; i < HIST_WIDTH; i++)
         printf("%f, ", bins[i]);
 }
 
