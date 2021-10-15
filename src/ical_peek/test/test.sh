@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+cd "$(dirname "$0")" || exit
 gcc -o ical_peek ../ical_peek.c
 
 for f in *.ics
