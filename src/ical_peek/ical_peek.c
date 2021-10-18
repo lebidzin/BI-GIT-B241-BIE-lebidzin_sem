@@ -50,7 +50,7 @@ int main(int argc, char **argv) {
             *strchr(event_summary, '\r') = '\0';
         }
         if (starts_with(line, "DTSTART")) {
-            strlcpy(event_start, strchr(line, ':') + 1, 30);
+            strncpy(event_start, strchr(line, ':') + 1, 29);
             *strchr(event_start, '\r') = '\0';
         }
         if (starts_with(line, "END:VEVENT")) {
