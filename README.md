@@ -29,4 +29,5 @@ Just pass a file to `dfi`. Example:
 dfi image.png
 dfi document.pdf
 dfi movie.mp4
+dfi calendar.ical
 ```
