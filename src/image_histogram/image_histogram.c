@@ -39,8 +39,19 @@ void normalise_bins(float *bins) {
 }
 
 void print_hist(const float *bins) {
-    for (int i = 0; i < HIST_WIDTH; i++)
-        printf("%f, ", bins[i]);
+    char *boxes[16] = {" ", "▁", "▁", "▂", "▂", "▃", "▃", "▄", "▄", "▅", "▅", "▆", "▆", "▇", "▇", "█"};
+
+    for (int y = HIST_HEIGHT; y > 0; y--) {
+        for (int x = 0; x < HIST_WIDTH; x++) {
+            int index = (int) floorf((bins[x] - (float) y + 1) * 16);
+            if (index < 0)
+                index = 0;
+            else if (index > 15)
+                index = 15;
+            printf("%s", boxes[index]);
+        }
+        printf("\n");
+    }
 }
 
 int main(int argc, char **argv) {
