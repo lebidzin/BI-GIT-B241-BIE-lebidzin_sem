@@ -46,7 +46,7 @@ int main(int argc, char **argv) {
             event_start[0] = '\0';
         }
         if (starts_with(line, "SUMMARY")) {
-            strlcpy(event_summary, strchr(line, ':') + 1, 300);
+            strncpy(event_summary, strchr(line, ':') + 1, 299);
             *strchr(event_summary, '\r') = '\0';
         }
         if (starts_with(line, "DTSTART")) {
