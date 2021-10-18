@@ -29,7 +29,8 @@ int get_hist_width() {
 /// \param height       Height of the image.
 /// \param hist[out]    Pointer to array where histrogram is accumulated.
 void count_hist(const unsigned char *img, int width, int height, int *hist) {
-    for (int i = 0; i < width * height; i++) {
+    int i;
+    for (i = 0; i < width * height; i++) {
         hist[img[i]]++;
     }
 }
@@ -40,10 +41,11 @@ void count_hist(const unsigned char *img, int width, int height, int *hist) {
 /// \return             Newly allocated array with absolute number of pixels in each bin.
 float *count_bins(const int *hist, int bin_count) {
     float *bins = calloc(bin_count, sizeof(float));
+    int i, j;
 
     int acc_per_bin = 256 / bin_count;
-    for (int i = 0; i < 256; i += acc_per_bin) {
-        for (int j = i; j < i + acc_per_bin; j++) {
+    for (i = 0; i < 256; i += acc_per_bin) {
+        for (j = i; j < i + acc_per_bin; j++) {
             bins[i / acc_per_bin] += (float) hist[j];
         }
     }
@@ -56,12 +58,13 @@ float *count_bins(const int *hist, int bin_count) {
 /// \param bin_count    Bin count.
 void normalise_bins(float *bins, int bin_count) {
     float max = 0;
-    for (int i = 0; i < bin_count; i++) {
+    int i;
+    for (i = 0; i < bin_count; i++) {
         if (bins[i] > max)
             max = bins[i];
     }
 
-    for (int i = 0; i < bin_count; i++) {
+    for (i = 0; i < bin_count; i++) {
         bins[i] = bins[i] / max * HIST_HEIGHT;
     }
 }
@@ -71,10 +74,11 @@ void normalise_bins(float *bins, int bin_count) {
 /// \param width    Number of bins.
 void print_hist(const float *bins, int width) {
     char *boxes[16] = {" ", "▁", "▁", "▂", "▂", "▃", "▃", "▄", "▄", "▅", "▅", "▆", "▆", "▇", "▇", "█"};
+    int x, y, index;
 
-    for (int y = HIST_HEIGHT; y > 0; y--) {
-        for (int x = 0; x < width; x++) {
-            int index = (int) floorf((bins[x] - (float) y + 1) * 16);
+    for (y = HIST_HEIGHT; y > 0; y--) {
+        for (x = 0; x < width; x++) {
+            index = (int) floorf((bins[x] - (float) y + 1) * 16);
             if (index < 0)
                 index = 0;
             else if (index > 15)
