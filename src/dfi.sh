@@ -19,3 +19,11 @@ if [[ $filetype =~ "ISO Media" ]]; then
     echo "For more information, install ffprobe"
   fi
 fi
+
+if [[ $filetype =~ "vCalendar" ]]; then
+  if command -v dfi_ical_peek &>/dev/null; then
+    dfi_ical_peek "$1"
+  else
+    echo "Incomplete installation, run make install"
+  fi
+fi
